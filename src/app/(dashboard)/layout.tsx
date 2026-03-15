@@ -28,6 +28,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 							<Link href="/deals" className="font-medium transition-colors hover:text-primary">
 								NIL Deals
 							</Link>
+							<Link
+								href="/brand/campaigns"
+								className="font-medium transition-colors hover:text-primary"
+							>
+								Brand Portal
+							</Link>
 						</nav>
 					</div>
 					<div className="flex items-center gap-3">

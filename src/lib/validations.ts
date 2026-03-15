@@ -44,6 +44,36 @@ export const slugCheckSchema = z.object({
 	slug: z.string().min(1),
 });
 
+export const PRODUCT_CATEGORIES = [
+	"nutrition",
+	"apparel",
+	"equipment",
+	"fitness",
+	"health_wellness",
+	"food_beverage",
+	"local_business",
+	"media",
+] as const;
+export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
+
+export const brandProfileSchema = z.object({
+	brandName: z.string().min(1, "Brand name is required").max(100),
+	website: z.string().url("Must be a valid URL").or(z.literal("")).optional().default(""),
+	contactEmail: z.string().email("Must be a valid email").or(z.literal("")).optional().default(""),
+	description: z.string().max(500, "Description too long").optional().default(""),
+	productCategory: z.string().min(1, "Category is required"),
+});
+
+export const campaignCreateSchema = z.object({
+	campaignTitle: z.string().min(1, "Title is required").max(100),
+	description: z.string().min(1, "Description is required").max(1000),
+	productCategory: z.enum(PRODUCT_CATEGORIES, { message: "Invalid category" }),
+	budgetRange: z.string().min(1, "Budget is required").max(50),
+	geographyStates: z.string().min(1).default("ALL"),
+	sportPreferences: z.string().min(1).default("ALL"),
+	divisionPreferences: z.string().min(1).default("ALL"),
+});
+
 export const contractSubmitSchema = z.object({
 	fileName: z.string().max(255).optional().default(""),
 	rawText: z.string().max(200_000).optional().default(""),

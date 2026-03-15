@@ -83,6 +83,9 @@ export const brandCampaigns = pgTable(
 		sportPreferences: text("sport_preferences").notNull().default("ALL"),
 		divisionPreferences: text("division_preferences").notNull().default("ALL"),
 		isActive: boolean("is_active").notNull().default(true),
+		createdByProfileId: uuid("created_by_profile_id").references(() => profiles.id, {
+			onDelete: "set null",
+		}),
 		createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 	},
 	(t) => [index("idx_brand_campaigns_is_active").on(t.isActive)],
@@ -110,8 +113,28 @@ export const dealApplications = pgTable(
 	],
 );
 
+export const brandProfiles = pgTable(
+	"brand_profiles",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		profileId: uuid("profile_id")
+			.notNull()
+			.unique()
+			.references(() => profiles.id, { onDelete: "cascade" }),
+		brandName: text("brand_name").notNull(),
+		website: text("website").notNull().default(""),
+		contactEmail: text("contact_email").notNull().default(""),
+		description: text("description").notNull().default(""),
+		productCategory: text("product_category").notNull().default(""),
+		createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+		updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+	},
+	(t) => [uniqueIndex("idx_brand_profiles_profile_id").on(t.profileId)],
+);
+
 export const profilesRelations = relations(profiles, ({ one, many }) => ({
 	athleteProfile: one(athleteProfiles),
+	brandProfile: one(brandProfiles),
 	contractReviews: many(contractReviews),
 }));
 
@@ -126,8 +149,16 @@ export const contractReviewsRelations = relations(contractReviews, ({ one }) => 
 	profile: one(profiles, { fields: [contractReviews.profileId], references: [profiles.id] }),
 }));
 
-export const brandCampaignsRelations = relations(brandCampaigns, ({ many }) => ({
+export const brandProfilesRelations = relations(brandProfiles, ({ one }) => ({
+	profile: one(profiles, { fields: [brandProfiles.profileId], references: [profiles.id] }),
+}));
+
+export const brandCampaignsRelations = relations(brandCampaigns, ({ one, many }) => ({
 	applications: many(dealApplications),
+	createdBy: one(profiles, {
+		fields: [brandCampaigns.createdByProfileId],
+		references: [profiles.id],
+	}),
 }));
 
 export const dealApplicationsRelations = relations(dealApplications, ({ one }) => ({

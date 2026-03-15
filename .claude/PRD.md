@@ -94,33 +94,36 @@ The MVP targets NCAA college athletes and high school athletes in the five highe
 - ✅ **Contract Guard** — AI-powered NIL contract review with clause flagging (predatory terms, perpetuity clauses, buyout penalties, exclusivity traps)
 - ✅ **NIL Matchmaker** — brand-athlete matching based on sport, geography, audience demographics, compliance status
 - ✅ **Parent Dashboard** — unified view of recruiting timeline, NIL opportunities, eligibility tracking
-- ✅ Athlete public profile with basic stats and social links
+- ✅ **Recruiter's Shadow** — AI-powered transfer portal matching; athlete enters portal, platform surfaces open roster spots by sport/division/position fit
+- ✅ **Combine Optimizer** — sport-specific performance benchmarking tool; athlete inputs metrics, AI compares against division averages and flags gaps
+- ✅ **Coach/Recruiter Dashboard** — lightweight D3-targeted portal; coaches browse athlete profiles, filter by sport/position/state, save shortlists
+- ✅ Athlete public profile with basic stats, social links, and shareable `/[slug]` URL
 - ✅ Brand/sponsor onboarding and campaign creation
 - ✅ Free tier (basic profile, limited matches) and Pro tier ($29.99/mo)
+- ✅ Starter tier ($9.99/mo) — NIL matchmaking + 10 contract reviews/mo
 - ✅ State-by-state NIL eligibility rule engine (42 states + D.C.)
 - ✅ NIL deal submission to NIL Go clearinghouse (for D1 athletes)
-- ✅ Email notifications for matches and contract review results
+- ✅ Email notifications for matches, contract review results, deal status, and recruiting deadlines
+- ✅ Direct messaging — athlete↔brand in-platform messaging for active deal negotiations
+- ✅ NIL earnings dashboard — athlete view of accepted deals, estimated income, tax awareness summary
+- ✅ Social audience data — manual entry of follower/engagement counts (Instagram, TikTok, X) surfaced in match scoring
 
 **Out of Scope (MVP):**
-- ❌ Combine Optimizer (Phase 2)
-- ❌ Recruiter's Shadow / transfer portal matching (Phase 2)
-- ❌ Highlight Architect / AI video production (Phase 2)
-- ❌ Coach/institutional B2B dashboard (Phase 3)
+- ❌ Highlight Architect / AI video production (Phase 3)
 - ❌ Mobile native apps (iOS/Android) — web-first only
 - ❌ Data licensing marketplace (Phase 4)
-- ❌ Financial planning / tax documentation tools (Phase 3)
-- ❌ Direct messaging between athletes and coaches (Phase 3)
-- ❌ Wearable data integrations (Phase 3)
+- ❌ Wearable data integrations (Phase 4)
 
 ### Technical
 
 **In Scope (MVP):**
-- ✅ Next.js 14 web application (App Router)
-- ✅ Supabase for auth, database, and storage
-- ✅ Claude claude-sonnet-4-6 for contract analysis and matching intelligence
-- ✅ Stripe for subscription billing
+- ✅ Next.js 16 web application (App Router)
+- ✅ Neon Postgres + Drizzle ORM for database
+- ✅ Neon Auth for authentication
+- ✅ Claude claude-sonnet-4-6 for contract analysis, NIL matching, transfer portal matching, and combine benchmarking
+- ✅ Stripe for subscription billing (Free / Starter $9.99 / Pro $29.99)
 - ✅ Vercel deployment with Analytics and Speed Insights
-- ✅ Railway for backend services / API
+- ✅ Resend for transactional email
 - ✅ FERPA-compliant data handling (school-linked athlete data)
 - ✅ COPPA-compliant parental consent flow (users under 13)
 
@@ -134,13 +137,14 @@ The MVP targets NCAA college athletes and high school athletes in the five highe
 
 **In Scope (MVP):**
 - ✅ NIL Go clearinghouse API (deal submission/status)
-- ✅ Stripe payment processing
-- ✅ Vercel Analytics
+- ✅ Stripe payment processing + webhooks
+- ✅ Vercel Analytics + Speed Insights
+- ✅ Resend email API
 
 **Out of Scope (MVP):**
 - ❌ Hudl API integration
 - ❌ NCAA Eligibility Center API
-- ❌ Twitter/X, TikTok, Instagram API (social proof/audience data) — manual entry only in MVP
+- ❌ Twitter/X, TikTok, Instagram OAuth API (social proof/audience data) — manual entry only in MVP
 - ❌ NCSA / FieldLevel data imports
 
 ---

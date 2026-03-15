@@ -60,6 +60,7 @@ const mockCampaign: BrandCampaign = {
 	sportPreferences: "Football",
 	divisionPreferences: "D1,D2",
 	isActive: true,
+	createdByProfileId: null,
 	createdAt: new Date(),
 };
 
