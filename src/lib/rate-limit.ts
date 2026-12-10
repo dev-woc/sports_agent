@@ -31,3 +31,4 @@ export const slugCheckRateLimiter = createRateLimiter(60, 60_000);
 export const contractRateLimiter = createRateLimiter(5, 60_000);
 export const matchRateLimiter = createRateLimiter(20, 60_000);
 export const brandRateLimiter = createRateLimiter(30, 60_000);
+export const combineRateLimiter = createRateLimiter(10, 60_000);

@@ -113,6 +113,24 @@ export const dealApplications = pgTable(
 	],
 );
 
+export const combineResults = pgTable(
+	"combine_results",
+	{
+		id: uuid("id").defaultRandom().primaryKey(),
+		profileId: uuid("profile_id")
+			.notNull()
+			.references(() => profiles.id, { onDelete: "cascade" }),
+		sport: text("sport").notNull(),
+		division: text("division").notNull(),
+		position: text("position").notNull().default(""),
+		metricsJson: text("metrics_json").notNull().default("{}"),
+		analysisJson: text("analysis_json").notNull().default("{}"),
+		overallScore: integer("overall_score").notNull().default(0),
+		createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+	},
+	(t) => [index("idx_combine_results_profile_id").on(t.profileId)],
+);
+
 export const brandProfiles = pgTable(
 	"brand_profiles",
 	{
@@ -136,6 +154,7 @@ export const profilesRelations = relations(profiles, ({ one, many }) => ({
 	athleteProfile: one(athleteProfiles),
 	brandProfile: one(brandProfiles),
 	contractReviews: many(contractReviews),
+	combineResults: many(combineResults),
 }));
 
 export const athleteProfilesRelations = relations(athleteProfiles, ({ one }) => ({
@@ -167,4 +186,8 @@ export const dealApplicationsRelations = relations(dealApplications, ({ one }) =
 		references: [brandCampaigns.id],
 	}),
 	profile: one(profiles, { fields: [dealApplications.profileId], references: [profiles.id] }),
+}));
+
+export const combineResultsRelations = relations(combineResults, ({ one }) => ({
+	profile: one(profiles, { fields: [combineResults.profileId], references: [profiles.id] }),
 }));

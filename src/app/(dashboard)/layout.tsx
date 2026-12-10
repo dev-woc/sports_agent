@@ -28,6 +28,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
 							<Link href="/deals" className="font-medium transition-colors hover:text-primary">
 								NIL Deals
 							</Link>
+							<Link href="/combine" className="font-medium transition-colors hover:text-primary">
+								Combine
+							</Link>
 							<Link
 								href="/brand/campaigns"
 								className="font-medium transition-colors hover:text-primary"
