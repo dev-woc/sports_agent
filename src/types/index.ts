@@ -3,6 +3,7 @@ import type {
 	athleteProfiles,
 	brandCampaigns,
 	brandProfiles,
+	combineResults,
 	contractReviews,
 	dealApplications,
 	profiles,
@@ -14,3 +15,4 @@ export type BrandProfile = InferSelectModel<typeof brandProfiles>;
 export type ContractReview = InferSelectModel<typeof contractReviews>;
 export type BrandCampaign = InferSelectModel<typeof brandCampaigns>;
 export type DealApplication = InferSelectModel<typeof dealApplications>;
+export type CombineResult = InferSelectModel<typeof combineResults>;

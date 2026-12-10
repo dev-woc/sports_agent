@@ -79,6 +79,126 @@ export const contractSubmitSchema = z.object({
 	rawText: z.string().max(200_000).optional().default(""),
 });
 
+export type CombineMetricField = {
+	key: string;
+	label: string;
+	unit: string;
+	placeholder: string;
+};
+
+export const COMBINE_METRICS_BY_SPORT: Record<string, CombineMetricField[]> = {
+	Football: [
+		{ key: "fortyYardDash", label: "40-Yard Dash", unit: "sec", placeholder: "4.50" },
+		{ key: "verticalJump", label: "Vertical Jump", unit: "in", placeholder: "32" },
+		{ key: "broadJump", label: "Broad Jump", unit: "in", placeholder: "115" },
+		{ key: "benchPress225", label: "Bench Press (225 lbs reps)", unit: "reps", placeholder: "20" },
+		{ key: "twentyYardShuttle", label: "20-Yard Shuttle", unit: "sec", placeholder: "4.20" },
+		{ key: "threeCone", label: "3-Cone Drill", unit: "sec", placeholder: "6.90" },
+		{ key: "height", label: "Height", unit: "in", placeholder: "72" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "215" },
+	],
+	"Men's Basketball": [
+		{ key: "standingVertical", label: "Standing Vertical", unit: "in", placeholder: "28" },
+		{ key: "maxVertical", label: "Max Vertical", unit: "in", placeholder: "34" },
+		{ key: "wingspan", label: "Wingspan", unit: "in", placeholder: "78" },
+		{ key: "standingReach", label: "Standing Reach", unit: "in", placeholder: "96" },
+		{ key: "laneAgility", label: "Lane Agility Drill", unit: "sec", placeholder: "11.0" },
+		{ key: "threeQuarterSprint", label: "3/4 Court Sprint", unit: "sec", placeholder: "3.2" },
+		{ key: "height", label: "Height (no shoes)", unit: "in", placeholder: "76" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "195" },
+	],
+	"Women's Basketball": [
+		{ key: "standingVertical", label: "Standing Vertical", unit: "in", placeholder: "24" },
+		{ key: "maxVertical", label: "Max Vertical", unit: "in", placeholder: "29" },
+		{ key: "wingspan", label: "Wingspan", unit: "in", placeholder: "72" },
+		{ key: "laneAgility", label: "Lane Agility Drill", unit: "sec", placeholder: "11.5" },
+		{ key: "threeQuarterSprint", label: "3/4 Court Sprint", unit: "sec", placeholder: "3.5" },
+		{ key: "height", label: "Height (no shoes)", unit: "in", placeholder: "70" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "165" },
+	],
+	Baseball: [
+		{ key: "sixtyYardDash", label: "60-Yard Dash", unit: "sec", placeholder: "6.8" },
+		{ key: "exitVelocity", label: "Exit Velocity", unit: "mph", placeholder: "95" },
+		{ key: "armVelocity", label: "Arm Velocity", unit: "mph", placeholder: "88" },
+		{ key: "popTime", label: "Pop Time (catchers)", unit: "sec", placeholder: "2.0" },
+		{ key: "height", label: "Height", unit: "in", placeholder: "72" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "195" },
+	],
+	Softball: [
+		{ key: "sixtyYardDash", label: "60-Yard Dash", unit: "sec", placeholder: "7.5" },
+		{ key: "exitVelocity", label: "Exit Velocity", unit: "mph", placeholder: "72" },
+		{ key: "pitchVelocity", label: "Pitch Velocity", unit: "mph", placeholder: "60" },
+		{ key: "armVelocity", label: "Arm Velocity", unit: "mph", placeholder: "65" },
+		{ key: "height", label: "Height", unit: "in", placeholder: "66" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "150" },
+	],
+	"Men's Soccer": [
+		{ key: "fortyMeterSprint", label: "40m Sprint", unit: "sec", placeholder: "5.0" },
+		{ key: "yoyoTest", label: "Yo-Yo Test (level)", unit: "level", placeholder: "19" },
+		{ key: "tAgilityTest", label: "T-Agility Test", unit: "sec", placeholder: "9.5" },
+		{ key: "height", label: "Height", unit: "in", placeholder: "70" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "165" },
+	],
+	"Women's Soccer": [
+		{ key: "fortyMeterSprint", label: "40m Sprint", unit: "sec", placeholder: "5.5" },
+		{ key: "yoyoTest", label: "Yo-Yo Test (level)", unit: "level", placeholder: "17" },
+		{ key: "tAgilityTest", label: "T-Agility Test", unit: "sec", placeholder: "10.0" },
+		{ key: "height", label: "Height", unit: "in", placeholder: "65" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "135" },
+	],
+	Wrestling: [
+		{ key: "weightClass", label: "Weight Class", unit: "lbs", placeholder: "165" },
+		{ key: "bodyWeight", label: "Actual Body Weight", unit: "lbs", placeholder: "162" },
+		{ key: "benchPress", label: "1RM Bench Press", unit: "lbs", placeholder: "215" },
+		{ key: "squat", label: "1RM Squat", unit: "lbs", placeholder: "315" },
+		{ key: "verticalJump", label: "Vertical Jump", unit: "in", placeholder: "24" },
+	],
+	"Track & Field": [
+		{
+			key: "primaryEvent",
+			label: "Primary Event",
+			unit: "event",
+			placeholder: "100m, High Jump, Shot Put, etc.",
+		},
+		{
+			key: "personalRecord",
+			label: "Personal Record",
+			unit: "time/dist",
+			placeholder: "10.85 or 6.8m",
+		},
+		{ key: "secondaryEvent", label: "Secondary Event (optional)", unit: "event", placeholder: "" },
+		{ key: "secondaryPR", label: "Secondary PR (optional)", unit: "time/dist", placeholder: "" },
+		{ key: "height", label: "Height", unit: "in", placeholder: "72" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "165" },
+	],
+	Swimming: [
+		{
+			key: "primaryStroke",
+			label: "Primary Stroke/Event",
+			unit: "event",
+			placeholder: "100 Freestyle, 200 Butterfly, etc.",
+		},
+		{ key: "personalRecord", label: "Personal Record", unit: "time", placeholder: "47.50" },
+		{ key: "secondaryEvent", label: "Secondary Event (optional)", unit: "event", placeholder: "" },
+		{ key: "secondaryPR", label: "Secondary PR (optional)", unit: "time", placeholder: "" },
+	],
+	Volleyball: [
+		{ key: "standingReach", label: "Standing Reach", unit: "in", placeholder: "96" },
+		{ key: "blockJump", label: "Block Jump Reach", unit: "in", placeholder: "118" },
+		{ key: "attackJump", label: "Attack Jump Reach", unit: "in", placeholder: "120" },
+		{ key: "approachJump", label: "Approach Vertical", unit: "in", placeholder: "24" },
+		{ key: "height", label: "Height", unit: "in", placeholder: "72" },
+		{ key: "weight", label: "Weight", unit: "lbs", placeholder: "170" },
+	],
+};
+
+export const DEFAULT_COMBINE_METRICS: CombineMetricField[] = [
+	{ key: "height", label: "Height", unit: "in", placeholder: "70" },
+	{ key: "weight", label: "Weight", unit: "lbs", placeholder: "175" },
+	{ key: "fortyYardDash", label: "40-Yard Dash", unit: "sec", placeholder: "4.8" },
+	{ key: "verticalJump", label: "Vertical Jump", unit: "in", placeholder: "28" },
+];
+
 export const DIVISIONS = ["D1", "D2", "D3", "NAIA", "NJCAA", "High School"] as const;
 export type Division = (typeof DIVISIONS)[number];
 
@@ -94,4 +214,11 @@ export const athleteProfileSchema = z.object({
 	socialInstagram: z.string().optional().default(""),
 	socialTiktok: z.string().optional().default(""),
 	socialTwitter: z.string().optional().default(""),
+});
+
+export const combineSubmitSchema = z.object({
+	sport: z.string().min(1, "Sport is required"),
+	division: z.enum(DIVISIONS, { message: "Invalid division" }),
+	position: z.string().optional().default(""),
+	metrics: z.record(z.string(), z.string()),
 });
